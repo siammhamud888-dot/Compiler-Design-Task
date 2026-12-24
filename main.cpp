@@ -1,113 +1,194 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
-void checkint(char ch){
-    cout << "Enter a character: ";
-    cin >> ch;
+bool checkDFA(string input)
+{
 
-    int asc=ch;
-    cout<<"Aschi value of the input:"<<asc<<endl;
+    char state = 'A';
 
-    if (asc >= 48 && asc <= 57)
+    string finalStates = "DFHJLNOPQSTUVWY";
+
+    for (char ch : input)
     {
-        cout << "Number Constant" << endl;
-    }
-    else
-    {
-        cout << "Not Numeric." << endl;
-    }
-}
-
-void chechoperator(string in){
-
-int count=0;
-     for (char ch : in)
-    {
-        if (ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '=')
+        switch (state)
         {
-            count++;
-            cout << ch << " is an operator "<< count<<endl;
+            case 'A':
+                if (ch == 'a') state = 'Z';
+                else if (ch == 'b') state = 'B';
+                else return false;
+                break;
+
+            case 'B':
+                if (ch == 'a') state = 'C';
+                else if (ch == 'b') state = 'Z';
+                else return false;
+                break;
+
+            case 'C':
+                if (ch == 'a') state = 'D';
+                else if (ch == 'b') state = 'E';
+                else return false;
+                break;
+
+            case 'D':
+                if (ch == 'a') state = 'F';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'E':
+                if (ch == 'a') state = 'H';
+                else if (ch == 'b') state = 'I';
+                else return false;
+                break;
+
+            case 'F':
+                if (ch == 'a') state = 'F';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'G':
+                if (ch == 'a') state = 'J';
+                else if (ch == 'b') state = 'K';
+                else return false;
+                break;
+
+            case 'H':
+                if (ch == 'a') state = 'L';
+                else if (ch == 'b') state = 'M';
+                else return false;
+                break;
+
+            case 'I':
+                if (ch == 'a') state = 'D';
+                else if (ch == 'b') state = 'I';
+                else return false;
+                break;
+
+            case 'J':
+                if (ch == 'a') state = 'N';
+                else if (ch == 'b') state = 'O';
+                else return false;
+                break;
+
+            case 'K':
+                if (ch == 'a') state = 'P';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'L':
+                if (ch == 'a') state = 'F';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'M':
+                if (ch == 'a') state = 'Q';
+                else if (ch == 'b') state = 'R';
+                else return false;
+                break;
+
+            case 'N':
+                if (ch == 'a') state = 'N';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'O':
+                if (ch == 'a') state = 'S';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'P':
+                if (ch == 'a') state = 'L';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'Q':
+                if (ch == 'a') state = 'T';
+                else if (ch == 'b') state = 'U';
+                else return false;
+                break;
+
+            case 'R':
+                if (ch == 'a') state = 'V';
+                else if (ch == 'b') state = 'R';
+                else return false;
+                break;
+
+            case 'S':
+                if (ch == 'a') state = 'T';
+                else if (ch == 'b') state = 'U';
+                else return false;
+                break;
+
+            case 'T':
+                if (ch == 'a') state = 'T';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'U':
+                if (ch == 'a') state = 'W';
+                else if (ch == 'b') state = 'X';
+                else return false;
+                break;
+
+            case 'V':
+                if (ch == 'a') state = 'F';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'W':
+                if (ch == 'a') state = 'V';
+                else if (ch == 'b') state = 'U';
+                else return false;
+                break;
+
+            case 'X':
+                if (ch == 'a') state = 'Y';
+                else if (ch == 'b') state = 'R';
+                else return false;
+                break;
+
+            case 'Y':
+                if (ch == 'a') state = 'T';
+                else if (ch == 'b') state = 'G';
+                else return false;
+                break;
+
+            case 'Z':
+                state = 'Z';
+                break;
         }
     }
 
-}
 
-void checkComment(string input)
-{
-    if (input[0] == '/' && input[1] == '/')
-    {
-        cout << "Single line comment" << endl;
-    }
-    else if (input[0] == '/' && input[1] == '*')
-    {
-        cout << "Multiple line comment" << endl;
-    }
-    else
-    {
-        cout << "Not a comment" << endl;
-    }
-}
 
-bool isIdentifier(string input)
-{
-    if (!((input[0] >= 'A' && input[0] <= 'Z') ||
-          (input[0] >= 'a' && input[0] <= 'z') ||
-          input[0] == '_'))
-    {
-        return false;
-    }
-
-    for (int i = 1; i < input.length(); i++)
-    {
-        if (!((input[i] >= 'A' && input[i] <= 'Z') ||
-              (input[i] >= 'a' && input[i] <= 'z') ||
-              (input[i] >= '0' && input[i] <= '9') ||
-              input[i] == '_'))
-        {
-            return false;
-        }
-    }
-
-    return true;
+    return finalStates.find(state) != string::npos;
 }
 
 int main()
 {
-    // check the number integer or not
-    char ch;
-    cout << "Enter a character: ";
-    cin >> ch;
-    checkint(ch);
-
-    //check the operator is available or not
-    /*string in;
-    cout<<"Enter expression:";
-    cin>>in;
-    chechoperator(in);8*/
-
-    //check comment line
-    /*string input;
-    cout << "Enter a Comment: ";
-    getline(cin, input);
-    checkComment(input);*/
-
-    //check identifier
     string input;
 
-    cout << "Enter input: ";
+    cout << "Enter a string (using a and b): ";
     cin >> input;
 
-    if (isIdentifier(input))
+    if (checkDFA(input))
     {
-        cout << "It is an Identifier" << endl;
+        cout << "String Accepted!" << endl;
     }
     else
     {
-        cout << "It is not an Identifier" << endl;
+        cout << "String Rejected!" << endl;
     }
 
     return 0;
-
-
 }
-
